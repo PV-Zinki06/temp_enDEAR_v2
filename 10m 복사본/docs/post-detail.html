@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>게시글 상세 - enDEAR Community</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .detail-container {
+      max-width: 900px;
+      margin: 80px auto;
+      padding: 40px 20px;
+    }
+
+    .post-detail {
+      background-color: var(--white);
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .post-category-badge {
+      display: inline-block;
+      padding: 6px 15px;
+      background: var(--gradient-primary);
+      color: var(--white);
+      font-size: 12px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(52, 212, 140, 0.3);
+    }
+
+    .post-category-badge.notice {
+      background-color: #e74c3c;
+    }
+
+    .post-title {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--border-gray);
+      font-size: 14px;
+      color: var(--text-light);
+      flex-wrap: wrap;
+    }
+
+    .post-author {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .post-content {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-dark);
+      margin-bottom: 30px;
+      min-height: 200px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .post-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .post-image {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .post-image img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .post-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 15px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-gray);
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gray);
+      background-color: var(--white);
+      color: var(--text-dark);
+      font-size: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .action-btn:hover {
+      background-color: var(--light-gray);
+    }
+
+    .action-btn.liked {
+      background-color: #ffe8e8;
+      border-color: #ff6b6b;
+      color: #ff6b6b;
+    }
+
+    .author-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-edit {
+      background-color: var(--primary-blue);
+      color: var(--white);
+      border: none;
+    }
+
+    .btn-edit:hover {
+      background-color: var(--dark-blue);
+    }
+
+    .btn-delete {
+      background-color: #e74c3c;
+      color: var(--white);
+      border: none;
+    }
+
+    .btn-delete:hover {
+      background-color: #c0392b;
+    }
+
+    /* 댓글 영역 */
+    .comments-section {
+      background-color: var(--white);
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .comments-header {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--border-gray);
+    }
+
+    .comment-form {
+      margin-bottom: 30px;
+    }
+
+    .comment-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 15px;
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .comment-textarea:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(143, 163, 189, 0.1);
+    }
+
+    .comment-submit-btn {
+      padding: 10px 25px;
+      background-color: var(--primary-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .comment-submit-btn:hover {
+      background-color: var(--dark-blue);
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .comment-item {
+      padding: 20px;
+      background-color: #fafafa;
+      border-radius: 10px;
+      border-left: 3px solid var(--primary-blue);
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .comment-author {
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 14px;
+    }
+
+    .comment-date {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .comment-content {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .comment-delete-btn {
+      padding: 5px 12px;
+      background-color: transparent;
+      color: #e74c3c;
+      border: 1px solid #e74c3c;
+      border-radius: 5px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .comment-delete-btn:hover {
+      background-color: #e74c3c;
+      color: var(--white);
+    }
+
+    .empty-comments {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-light);
+    }
+
+    /* 네비게이션 버튼 */
+    .navigation-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .nav-btn {
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--border-gray);
+      background-color: var(--white);
+      color: var(--text-dark);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--light-gray);
+    }
+
+    @media (max-width: 768px) {
+      .detail-container {
+        margin: 60px auto;
+        padding: 20px 15px;
+      }
+
+      .post-detail,
+      .comments-section {
+        padding: 25px 20px;
+      }
+
+      .post-title {
+        font-size: 22px;
+      }
+
+      .post-meta {
+        font-size: 12px;
+      }
+
+      .author-actions {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .post-images {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Banner -->
+  <div class="top-banner">
+    모든 기쁨 서랍을 최초 5000명
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/logo.png" alt="enDEAR" style="height: 40px; width: auto;">
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li><a href="about.html">Brand</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="community.html" class="active">Community</a></li>
+          <li><a href="promotion.html">Promotion</a></li>
+        </ul>
+
+        <div class="nav-icons">
+          <button class="search-btn" aria-label="검색">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          <button class="user-btn" aria-label="마이페이지">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+          <button class="cart-btn" aria-label="장바구니">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Post Detail -->
+  <section class="detail-container">
+    <div class="post-detail" id="postDetail">
+      <!-- 게시글 내용이 여기에 동적으로 로드됩니다 -->
+    </div>
+
+    <!-- Comments Section -->
+    <div class="comments-section">
+      <div class="comments-header">
+        댓글 <span id="commentCount">0</span>개
+      </div>
+
+      <!-- Comment Form -->
+      <div class="comment-form" id="commentFormSection">
+        <textarea
+          class="comment-textarea"
+          id="commentContent"
+          placeholder="댓글을 입력하세요"
+        ></textarea>
+        <button class="comment-submit-btn" onclick="submitComment()">댓글 등록</button>
+      </div>
+
+      <!-- Comments List -->
+      <div class="comments-list" id="commentsList">
+        <!-- 댓글이 여기에 동적으로 로드됩니다 -->
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation-buttons">
+      <button class="nav-btn" onclick="window.location.href='community.html'">목록으로</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>enDEAR</h3>
+          <p>서랍 속의 단순 보관형 유품을<br>서랍 밖으로, 보호자 곁으로</p>
+          <p style="margin-top: 20px; font-size: 14px; color: rgba(255,255,255,0.6);">
+            © 2025 enDEAR. All rights reserved.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="shop.html">전체 상품</a></li>
+            <li><a href="shop.html">플랫 파우치</a></li>
+            <li><a href="shop.html">키링 파우치</a></li>
+            <li><a href="promotion.html">프로모션</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>About</h3>
+          <ul>
+            <li><a href="about.html">브랜드 소개</a></li>
+            <li><a href="about.html">프로젝트 목표</a></li>
+            <li><a href="community.html">커뮤니티</a></li>
+            <li><a href="support.html">공지사항</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="support.html">FAQ</a></li>
+            <li><a href="support.html">주문/배송</a></li>
+            <li><a href="support.html">교환/반품</a></li>
+            <li><a href="support.html">고객센터</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>대표: enDEAR | 주소: 서울특별시</p>
+        <p>이메일: endear25zk@gmail.com | 전화: 010-8019-1393</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/post-manager.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    let currentPostId = null;
+    let currentUser = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      currentUser = AuthManager.getCurrentUser();
+
+      // URL에서 게시글 ID 가져오기
+      const urlParams = new URLSearchParams(window.location.search);
+      currentPostId = urlParams.get('id');
+
+      if (!currentPostId) {
+        alert('게시글을 찾을 수 없습니다.');
+        window.location.href = 'community.html';
+        return;
+      }
+
+      loadPost();
+      loadComments();
+
+      // 로그인하지 않은 경우 댓글 폼 숨김
+      if (!currentUser) {
+        document.getElementById('commentFormSection').innerHTML = `
+          <div style="text-align: center; padding: 20px; background-color: #f9f9f9; border-radius: 8px; color: var(--text-light);">
+            댓글을 작성하려면 <a href="login.html" style="color: var(--primary-blue); font-weight: 600;">로그인</a>이 필요합니다.
+          </div>
+        `;
+      }
+    });
+
+    // 게시글 로드
+    function loadPost() {
+      const post = PostManager.getPost(currentPostId);
+
+      if (!post) {
+        alert('게시글을 찾을 수 없습니다.');
+        window.location.href = 'community.html';
+        return;
+      }
+
+      // 조회수 증가
+      PostManager.incrementViews(currentPostId);
+
+      const categoryNames = {
+        'notice': '공지사항',
+        'review': '후기',
+        'story': '추억 이야기',
+        'qna': 'Q&A'
+      };
+
+      const categoryClass = post.category === 'notice' ? 'notice' : '';
+
+      const isAuthor = currentUser && currentUser.id === post.userId;
+      const authorButtons = isAuthor ? `
+        <div class="author-actions">
+          <button class="action-btn btn-edit" onclick="editPost()">수정</button>
+          <button class="action-btn btn-delete" onclick="deletePost()">삭제</button>
+        </div>
+      ` : '';
+
+      const imagesHTML = post.images && post.images.length > 0 ? `
+        <div class="post-images">
+          ${post.images.map(img => `
+            <div class="post-image">
+              <img src="${img}" alt="게시글 이미지" onclick="window.open(this.src)">
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const postDate = new Date(post.createdAt);
+      const formattedDate = `${postDate.getFullYear()}.${String(postDate.getMonth() + 1).padStart(2, '0')}.${String(postDate.getDate()).padStart(2, '0')}`;
+
+      const likeCount = post.likes ? post.likes.length : 0;
+      const isLiked = currentUser && post.likes && post.likes.includes(currentUser.id);
+
+      document.getElementById('postDetail').innerHTML = `
+        <span class="post-category-badge ${categoryClass}">${categoryNames[post.category] || post.category}</span>
+        <h1 class="post-title">${post.title}</h1>
+        <div class="post-meta">
+          <span class="post-author">${post.userName}</span>
+          <span>${formattedDate}</span>
+          <span>👁️ ${post.views || 0}</span>
+          <span>❤️ ${likeCount}</span>
+        </div>
+        <div class="post-content">${post.content}</div>
+        ${imagesHTML}
+        <div class="post-actions">
+          <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike()" id="likeBtn">
+            ❤️ 좋아요 <span id="likeCount">${likeCount}</span>
+          </button>
+          ${authorButtons}
+        </div>
+      `;
+    }
+
+    // 댓글 로드
+    function loadComments() {
+      const comments = PostManager.getComments(currentPostId);
+      const commentsList = document.getElementById('commentsList');
+      const commentCount = document.getElementById('commentCount');
+
+      commentCount.textContent = comments.length;
+
+      if (comments.length === 0) {
+        commentsList.innerHTML = `
+          <div class="empty-comments">
+            <p>아직 댓글이 없습니다.<br>첫 번째 댓글을 작성해보세요!</p>
+          </div>
+        `;
+        return;
+      }
+
+      commentsList.innerHTML = comments.map(comment => {
+        const commentDate = new Date(comment.createdAt);
+        const formattedDate = `${commentDate.getFullYear()}.${String(commentDate.getMonth() + 1).padStart(2, '0')}.${String(commentDate.getDate()).padStart(2, '0')} ${String(commentDate.getHours()).padStart(2, '0')}:${String(commentDate.getMinutes()).padStart(2, '0')}`;
+
+        const isCommentAuthor = currentUser && currentUser.id === comment.userId;
+        const deleteBtn = isCommentAuthor ? `
+          <button class="comment-delete-btn" onclick="deleteComment('${comment.id}')">삭제</button>
+        ` : '';
+
+        return `
+          <div class="comment-item">
+            <div class="comment-header">
+              <div>
+                <span class="comment-author">${comment.userName}</span>
+                <span class="comment-date" style="margin-left: 10px;">${formattedDate}</span>
+              </div>
+              ${deleteBtn}
+            </div>
+            <div class="comment-content">${comment.content}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 댓글 작성
+    function submitComment() {
+      if (!currentUser) {
+        alert('로그인이 필요합니다.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const content = document.getElementById('commentContent').value;
+
+      if (!content.trim()) {
+        alert('댓글 내용을 입력해주세요.');
+        return;
+      }
+
+      const result = PostManager.addComment(currentPostId, content);
+
+      if (result.success) {
+        document.getElementById('commentContent').value = '';
+        loadComments();
+        loadPost(); // 댓글 수 업데이트를 위해 게시글 새로고침
+      } else {
+        alert(result.message);
+      }
+    }
+
+    // 댓글 삭제
+    function deleteComment(commentId) {
+      if (!confirm('댓글을 삭제하시겠습니까?')) {
+        return;
+      }
+
+      const result = PostManager.deleteComment(commentId);
+
+      if (result.success) {
+        loadComments();
+        loadPost();
+      } else {
+        alert(result.message);
+      }
+    }
+
+    // 좋아요 토글
+    function toggleLike() {
+      if (!currentUser) {
+        alert('로그인이 필요합니다.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const result = PostManager.toggleLike(currentPostId);
+
+      if (result.success) {
+        const likeBtn = document.getElementById('likeBtn');
+        const likeCount = document.getElementById('likeCount');
+
+        if (result.liked) {
+          likeBtn.classList.add('liked');
+        } else {
+          likeBtn.classList.remove('liked');
+        }
+
+        likeCount.textContent = result.likeCount;
+      } else {
+        alert(result.message);
+      }
+    }
+
+    // 게시글 수정
+    function editPost() {
+      window.location.href = `post-write.html?id=${currentPostId}`;
+    }
+
+    // 게시글 삭제
+    function deletePost() {
+      if (!confirm('게시글을 삭제하시겠습니까?\n삭제된 게시글은 복구할 수 없습니다.')) {
+        return;
+      }
+
+      const result = PostManager.deletePost(currentPostId);
+
+      if (result.success) {
+        alert(result.message);
+        window.location.href = 'community.html';
+      } else {
+        alert(result.message);
+      }
+    }
+  </script>
+</body>
+</html>

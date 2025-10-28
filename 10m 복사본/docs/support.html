@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고객 지원 - enDEAR</title>
+  <meta name="description" content="enDEAR 고객 지원 센터 - FAQ, 1:1 문의">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .support-container {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 40px 20px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+    }
+
+    .page-header p {
+      font-size: 16px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* 탭 네비게이션 */
+    .support-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--border-gray);
+      margin-bottom: 40px;
+      overflow-x: auto;
+    }
+
+    .support-tab-btn {
+      padding: 15px 30px;
+      background-color: transparent;
+      color: #666;
+      font-weight: 500;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      font-size: 16px;
+    }
+
+    .support-tab-btn.active {
+      color: var(--primary-blue);
+      border-bottom-color: var(--primary-blue);
+    }
+
+    .support-tab-btn:hover {
+      color: var(--primary-blue);
+    }
+
+    /* 탭 컨텐츠 */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* FAQ 섹션 */
+    .faq-section {
+      margin-bottom: 40px;
+    }
+
+    .faq-category-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--border-gray);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .faq-item {
+      background-color: var(--white);
+      border-radius: 10px;
+      border: 1px solid var(--border-gray);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-item:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .faq-question {
+      padding: 20px 25px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--text-dark);
+      user-select: none;
+    }
+
+    .faq-question::before {
+      content: 'Q.';
+      color: var(--primary-blue);
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .faq-question::after {
+      content: '▼';
+      font-size: 12px;
+      color: #999;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-question::after {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 25px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 0 25px 20px;
+      max-height: 500px;
+    }
+
+    .faq-answer::before {
+      content: 'A.';
+      color: var(--primary-blue);
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    /* 문의 폼 */
+    .inquiry-form {
+      background-color: var(--white);
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      font-size: 14px;
+    }
+
+    .form-label.required::after {
+      content: ' *';
+      color: #e74c3c;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(143, 163, 189, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .form-help {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 5px;
+    }
+
+    .submit-btn {
+      padding: 12px 40px;
+      background-color: var(--primary-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .submit-btn:hover {
+      background-color: var(--dark-blue);
+    }
+
+    /* 연락처 정보 */
+    .contact-info {
+      background-color: #f9f9f9;
+      border-radius: 15px;
+      padding: 30px;
+      margin-top: 30px;
+    }
+
+    .contact-info h3 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background-color: var(--primary-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 18px;
+    }
+
+    /* 가이드 카드 */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .guide-card {
+      background-color: var(--white);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: var(--transition);
+    }
+
+    .guide-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .guide-icon {
+      width: 60px;
+      height: 60px;
+      background-color: #f0f7ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .guide-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .guide-description {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .support-container {
+        margin: 60px auto;
+        padding: 20px 15px;
+      }
+
+      .page-header h1 {
+        font-size: 28px;
+      }
+
+      .inquiry-form {
+        padding: 25px 20px;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Banner -->
+  <div class="top-banner">
+    모든 기쁨 서랍을 최초 5000명
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/logo.png" alt="enDEAR" style="height: 40px; width: auto;">
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li><a href="about.html">Brand</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="promotion.html">Promotion</a></li>
+        </ul>
+
+        <div class="nav-icons">
+          <button class="search-btn" aria-label="검색">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          <button class="user-btn" aria-label="마이페이지">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+          <button class="cart-btn" aria-label="장바구니">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Support Container -->
+  <section class="support-container">
+    <div class="page-header">
+      <h1>고객 지원</h1>
+      <p>궁금하신 사항이 있으신가요? FAQ와 문의 게시판을 확인해주세요.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="support-tabs">
+      <button class="support-tab-btn active" data-tab="faq">자주 묻는 질문</button>
+      <button class="support-tab-btn" data-tab="order">주문/배송</button>
+      <button class="support-tab-btn" data-tab="product">제품</button>
+      <button class="support-tab-btn" data-tab="inquiry">1:1 문의</button>
+    </div>
+
+    <!-- FAQ Tab -->
+    <div class="tab-content active" id="faq">
+      <div class="faq-section">
+        <h2 class="faq-category-title">일반</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">enDEAR는 어떤 서비스인가요?</div>
+            <div class="faq-answer">
+              enDEAR는 반려동물 유품을 업사이클링하여 특별한 파우치로 제작해드리는 서비스입니다.
+              또한 펫로스 케어 커뮤니티를 통해 같은 아픔을 겪은 분들과 서로 위로하고 공감할 수 있는 공간을 제공합니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">어떤 유품으로 제작이 가능한가요?</div>
+            <div class="faq-answer">
+              반려동물의 옷, 담요, 수건 등 천 재질의 유품으로 제작 가능합니다.
+              작은 조각이라도 여러 개를 조합하여 하나의 파우치로 만들 수 있으니, 크기에 대한 걱정은 하지 않으셔도 됩니다.
+              자세한 상담은 맞춤 제작 신청 시 담당자가 안내해드립니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">제작 기간은 얼마나 걸리나요?</div>
+            <div class="faq-answer">
+              유품 수령 후 디자인 확인까지 약 1주일, 제작 완료까지 2-3주 정도 소요됩니다.
+              전체 프로세스는 약 3-4주 소요되며, 제작 과정은 이메일과 문자로 안내드립니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">유품은 어떻게 보내나요?</div>
+            <div class="faq-answer">
+              맞춤 제작 신청 완료 후, 담당자가 1-2일 내로 유품 발송 주소를 이메일로 안내해드립니다.
+              안내받은 주소로 택배 발송해주시면 됩니다. 포장 방법에 대한 자세한 가이드도 함께 전달드립니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Tab -->
+    <div class="tab-content" id="order">
+      <div class="guide-grid">
+        <div class="guide-card">
+          <div class="guide-icon">📦</div>
+          <div class="guide-title">주문 취소</div>
+          <div class="guide-description">
+            일반 제품: 배송 준비 전까지 마이페이지에서 취소 가능<br>
+            맞춤 제작: 제작 시작 전까지만 취소 가능
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-icon">🚚</div>
+          <div class="guide-title">배송 기간</div>
+          <div class="guide-description">
+            일반 제품: 결제 완료 후 2-3일<br>
+            맞춤 제작: 유품 수령 후 2-3주 소요
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-icon">💰</div>
+          <div class="guide-title">배송비</div>
+          <div class="guide-description">
+            3만원 이상 구매 시 무료 배송<br>
+            3만원 미만 시 배송비 3,000원
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-section">
+        <h2 class="faq-category-title">주문/배송</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">주문 후 배송지 변경이 가능한가요?</div>
+            <div class="faq-answer">
+              배송 준비 단계 전까지는 마이페이지에서 배송지 변경이 가능합니다.
+              배송 준비 완료 후에는 변경이 불가하니, 고객센터(010-8019-1393)로 빠르게 연락 주세요.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">배송 조회는 어떻게 하나요?</div>
+            <div class="faq-answer">
+              마이페이지 > 주문내역에서 송장번호를 확인하실 수 있습니다.
+              배송 시작 시 문자로도 송장번호를 안내해드립니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">교환/반품은 어떻게 하나요?</div>
+            <div class="faq-answer">
+              일반 제품: 수령 후 7일 이내 미개봉 상태에서 교환/반품 가능합니다.<br>
+              맞춤 제작: 맞춤 제작 특성상 단순 변심에 의한 교환/반품은 불가하며, 제품 하자가 있는 경우에만 가능합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Tab -->
+    <div class="tab-content" id="product">
+      <div class="faq-section">
+        <h2 class="faq-category-title">제품 관련</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">플랫 파우치와 키링 파우치의 차이가 무엇인가요?</div>
+            <div class="faq-answer">
+              플랫 파우치는 평평한 형태로 지갑이나 카드 등을 넣기 좋으며, 크기가 더 큽니다.<br>
+              키링 파우치는 열쇠고리 형태로 가방이나 키에 걸어서 사용하기 좋으며, 작은 소품을 넣을 수 있습니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">세탁은 어떻게 하나요?</div>
+            <div class="faq-answer">
+              손세탁을 권장드리며, 중성 세제를 사용하여 부드럽게 세탁해주세요.
+              탈수는 약하게 하시고, 그늘에서 자연 건조하시면 됩니다.
+              드라이클리닝이나 세탁기 사용은 제품 변형의 우려가 있어 권장하지 않습니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">제품 색상이 사진과 다를 수 있나요?</div>
+            <div class="faq-answer">
+              모니터 환경에 따라 실제 제품과 색상 차이가 있을 수 있습니다.
+              맞춤 제작의 경우, 디자인 시안 단계에서 색상을 확인하고 조정하실 수 있습니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">유품 원단이 손상되지 않나요?</div>
+            <div class="faq-answer">
+              유품은 최대한 원형을 보존하면서 제작하며, 필요한 부분만 재단하여 사용합니다.
+              남은 유품은 깨끗이 세탁하여 함께 동봉해드립니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inquiry Tab -->
+    <div class="tab-content" id="inquiry">
+      <form class="inquiry-form" id="inquiryForm">
+        <h2 style="font-size: 24px; margin-bottom: 30px; color: var(--text-dark);">1:1 문의</h2>
+
+        <div class="form-group">
+          <label class="form-label required" for="inquiryName">이름</label>
+          <input type="text" class="form-input" id="inquiryName" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="inquiryEmail">이메일</label>
+          <input type="email" class="form-input" id="inquiryEmail" placeholder="example@email.com" required>
+          <div class="form-help">답변은 이메일로 전송됩니다</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="inquiryCategory">문의 유형</label>
+          <select class="form-select" id="inquiryCategory" required>
+            <option value="">선택하세요</option>
+            <option value="order">주문/배송</option>
+            <option value="product">제품</option>
+            <option value="custom">맞춤 제작</option>
+            <option value="exchange">교환/반품</option>
+            <option value="other">기타</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="inquiryTitle">제목</label>
+          <input type="text" class="form-input" id="inquiryTitle" maxlength="100" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="inquiryContent">문의 내용</label>
+          <textarea class="form-textarea" id="inquiryContent" placeholder="문의 내용을 상세히 입력해주세요" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">문의하기</button>
+      </form>
+
+      <!-- 연락처 정보 -->
+      <div class="contact-info">
+        <h3>연락처 정보</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <strong>이메일</strong><br>
+            endear25zk@gmail.com
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>전화</strong><br>
+            010-8019-1393 (평일 10:00 - 18:00)
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <strong>운영 시간</strong><br>
+            평일 10:00 - 18:00 (주말 및 공휴일 휴무)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>enDEAR</h3>
+          <p>서랍 속의 단순 보관형 유품을<br>서랍 밖으로, 보호자 곁으로</p>
+          <p style="margin-top: 20px; font-size: 14px; color: rgba(255,255,255,0.6);">
+            © 2025 enDEAR. All rights reserved.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="shop.html">전체 상품</a></li>
+            <li><a href="shop.html">플랫 파우치</a></li>
+            <li><a href="shop.html">키링 파우치</a></li>
+            <li><a href="promotion.html">프로모션</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>About</h3>
+          <ul>
+            <li><a href="about.html">브랜드 소개</a></li>
+            <li><a href="about.html">프로젝트 목표</a></li>
+            <li><a href="community.html">커뮤니티</a></li>
+            <li><a href="support.html">공지사항</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="support.html">FAQ</a></li>
+            <li><a href="support.html">주문/배송</a></li>
+            <li><a href="support.html">교환/반품</a></li>
+            <li><a href="support.html">고객센터</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>대표: enDEAR | 주소: 서울특별시</p>
+        <p>이메일: endear25zk@gmail.com | 전화: 010-8019-1393</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 탭 전환
+      const tabBtns = document.querySelectorAll('.support-tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.dataset.tab;
+
+          // 모든 탭 비활성화
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+
+          // 선택한 탭 활성화
+          btn.classList.add('active');
+          document.getElementById(targetTab).classList.add('active');
+        });
+      });
+
+      // FAQ 아코디언
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+          item.classList.toggle('active');
+        });
+      });
+
+      // 문의 폼 제출
+      const inquiryForm = document.getElementById('inquiryForm');
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const inquiry = {
+            id: 'inquiry_' + Date.now(),
+            name: document.getElementById('inquiryName').value,
+            email: document.getElementById('inquiryEmail').value,
+            category: document.getElementById('inquiryCategory').value,
+            title: document.getElementById('inquiryTitle').value,
+            content: document.getElementById('inquiryContent').value,
+            status: 'pending',
+            createdAt: new Date().toISOString()
+          };
+
+          // localStorage에 저장 (실제로는 서버로 전송)
+          const inquiries = JSON.parse(localStorage.getItem('endear_inquiries') || '[]');
+          inquiries.push(inquiry);
+          localStorage.setItem('endear_inquiries', JSON.stringify(inquiries));
+
+          alert('문의가 접수되었습니다.\n빠른 시일 내에 이메일로 답변드리겠습니다.\n\n문의번호: ' + inquiry.id);
+          inquiryForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

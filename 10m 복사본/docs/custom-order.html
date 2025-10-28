@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>맞춤 제작 신청 - enDEAR</title>
+  <meta name="description" content="반려동물 유품으로 특별한 파우치를 제작해드립니다">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .custom-order-container {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 40px 20px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+    }
+
+    .page-header p {
+      font-size: 16px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* 프로세스 안내 */
+    .process-section {
+      background-color: #f9f9f9;
+      border-radius: 15px;
+      padding: 40px;
+      margin-bottom: 40px;
+    }
+
+    .process-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      text-align: center;
+      color: var(--text-dark);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .process-step {
+      text-align: center;
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--primary-blue);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0 auto 15px;
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .step-description {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* 신청 폼 */
+    .order-form {
+      background-color: var(--white);
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-section {
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .form-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      font-size: 14px;
+    }
+
+    .form-label.required::after {
+      content: ' *';
+      color: #e74c3c;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(143, 163, 189, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .form-help {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 5px;
+    }
+
+    /* 이미지 업로드 */
+    .image-upload-area {
+      border: 2px dashed var(--border-gray);
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      background-color: #fafafa;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .image-upload-area:hover {
+      border-color: var(--primary-blue);
+      background-color: #f0f7ff;
+    }
+
+    .image-upload-area input[type="file"] {
+      display: none;
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+      color: var(--text-light);
+    }
+
+    .upload-text {
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .image-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .preview-item {
+      position: relative;
+      padding-top: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-gray);
+    }
+
+    .preview-item img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-remove {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: rgba(0,0,0,0.7);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .preview-remove:hover {
+      background-color: #e74c3c;
+    }
+
+    /* 제품 옵션 */
+    .product-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .option-card {
+      border: 2px solid var(--border-gray);
+      border-radius: 10px;
+      padding: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .option-card:hover {
+      border-color: var(--primary-blue);
+      background-color: #f0f7ff;
+    }
+
+    .option-card.selected {
+      border-color: var(--primary-blue);
+      background-color: #f0f7ff;
+      position: relative;
+    }
+
+    .option-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      background-color: var(--primary-blue);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .option-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .option-price {
+      color: var(--primary-blue);
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* 동의 체크박스 */
+    .agreement-section {
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    .agreement-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .agreement-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .agreement-item input[type="checkbox"] {
+      margin-top: 3px;
+      cursor: pointer;
+    }
+
+    .agreement-item label {
+      font-size: 14px;
+      color: var(--text-dark);
+      cursor: pointer;
+      line-height: 1.6;
+    }
+
+    /* 제출 버튼 */
+    .submit-section {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .submit-btn {
+      padding: 15px 60px;
+      background-color: var(--primary-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .submit-btn:hover {
+      background-color: var(--dark-blue);
+    }
+
+    .submit-btn:disabled {
+      background-color: var(--light-gray);
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+      .custom-order-container {
+        margin: 60px auto;
+        padding: 20px 15px;
+      }
+
+      .process-section,
+      .order-form {
+        padding: 25px 20px;
+      }
+
+      .page-header h1 {
+        font-size: 28px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Banner -->
+  <div class="top-banner">
+    모든 기쁨 서랍을 최초 5000명
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/logo.png" alt="enDEAR" style="height: 40px; width: auto;">
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li><a href="about.html">Brand</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="promotion.html">Promotion</a></li>
+        </ul>
+
+        <div class="nav-icons">
+          <button class="search-btn" aria-label="검색">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          <button class="user-btn" aria-label="마이페이지">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+          <button class="cart-btn" aria-label="장바구니">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Custom Order Container -->
+  <section class="custom-order-container">
+    <div class="page-header">
+      <h1>맞춤 제작 신청</h1>
+      <p>
+        소중한 반려동물과의 추억이 담긴 유품을<br>
+        세상에 하나뿐인 파우치로 제작해드립니다
+      </p>
+    </div>
+
+    <!-- 프로세스 안내 -->
+    <div class="process-section">
+      <h2 class="process-title">제작 프로세스</h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <div class="step-title">신청서 작성</div>
+          <div class="step-description">온라인으로 간편하게 신청해주세요</div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <div class="step-title">유품 발송</div>
+          <div class="step-description">안내받은 주소로 유품을 보내주세요</div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <div class="step-title">디자인 확인</div>
+          <div class="step-description">디자인 시안을 확인하고 승인해주세요</div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <div class="step-title">제작 완료</div>
+          <div class="step-description">2-3주 후 완성된 제품을 받아보세요</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 신청 폼 -->
+    <form class="order-form" id="customOrderForm">
+      <!-- 신청자 정보 -->
+      <div class="form-section">
+        <h3 class="section-title">신청자 정보</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label required" for="name">이름</label>
+            <input type="text" class="form-input" id="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label required" for="phone">연락처</label>
+            <input type="tel" class="form-input" id="phone" placeholder="010-0000-0000" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label required" for="email">이메일</label>
+          <input type="email" class="form-input" id="email" placeholder="example@email.com" required>
+          <div class="form-help">제작 진행 상황을 이메일로 안내드립니다</div>
+        </div>
+      </div>
+
+      <!-- 배송지 정보 -->
+      <div class="form-section">
+        <h3 class="section-title">배송지 정보</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label required" for="postcode">우편번호</label>
+            <input type="text" class="form-input" id="postcode" readonly required>
+          </div>
+          <div class="form-group">
+            <button type="button" class="submit-btn" onclick="execDaumPostcode()" style="padding: 12px 30px; margin-top: 24px;">주소 찾기</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label required" for="address">주소</label>
+          <input type="text" class="form-input" id="address" readonly required>
+        </div>
+        <div class="form-group">
+          <label class="form-label required" for="addressDetail">상세 주소</label>
+          <input type="text" class="form-input" id="addressDetail" placeholder="상세 주소를 입력하세요" required>
+        </div>
+      </div>
+
+      <!-- 반려동물 정보 -->
+      <div class="form-section">
+        <h3 class="section-title">반려동물 정보</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label required" for="petName">반려동물 이름</label>
+            <input type="text" class="form-input" id="petName" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label required" for="petType">종류</label>
+            <select class="form-select" id="petType" required>
+              <option value="">선택하세요</option>
+              <option value="dog">강아지</option>
+              <option value="cat">고양이</option>
+              <option value="other">기타</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="petStory">추억 이야기 (선택)</label>
+          <textarea class="form-textarea" id="petStory" placeholder="반려동물과의 특별한 추억을 들려주세요"></textarea>
+          <div class="form-help">작성해주신 이야기는 제작 시 참고자료로 활용됩니다</div>
+        </div>
+      </div>
+
+      <!-- 제품 선택 -->
+      <div class="form-section">
+        <h3 class="section-title">제품 선택</h3>
+        <div class="product-options">
+          <div class="option-card" onclick="selectProduct('flat')">
+            <div class="option-title">플랫 파우치</div>
+            <div class="option-price">49,900원</div>
+          </div>
+          <div class="option-card" onclick="selectProduct('keyring')">
+            <div class="option-title">키링 파우치</div>
+            <div class="option-price">39,900원</div>
+          </div>
+          <div class="option-card" onclick="selectProduct('premium')">
+            <div class="option-title">프리미엄 파우치</div>
+            <div class="option-price">69,900원</div>
+          </div>
+        </div>
+        <input type="hidden" id="productType" required>
+      </div>
+
+      <!-- 유품 사진 업로드 -->
+      <div class="form-section">
+        <h3 class="section-title">유품 사진 업로드</h3>
+        <div class="image-upload-area" onclick="document.getElementById('fabricImages').click()">
+          <input type="file" id="fabricImages" accept="image/*" multiple>
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">
+            유품 사진을 업로드해주세요<br>
+            <small>(최대 5장)</small>
+          </div>
+        </div>
+        <div class="image-preview-grid" id="imagePreviewGrid"></div>
+        <div class="form-help" style="margin-top: 15px;">
+          • 유품의 전체 모습과 디테일을 알 수 있는 사진을 첨부해주세요<br>
+          • 실제 유품은 신청 완료 후 안내받은 주소로 발송해주시면 됩니다
+        </div>
+      </div>
+
+      <!-- 특별 요청사항 -->
+      <div class="form-section">
+        <h3 class="section-title">특별 요청사항</h3>
+        <div class="form-group">
+          <textarea class="form-textarea" id="specialRequest" placeholder="디자인, 색상, 크기 등 특별히 요청하실 사항이 있으시면 작성해주세요"></textarea>
+        </div>
+      </div>
+
+      <!-- 동의 항목 -->
+      <div class="agreement-section">
+        <div class="agreement-item">
+          <input type="checkbox" id="agree1" required>
+          <label for="agree1">[필수] 개인정보 수집 및 이용에 동의합니다</label>
+        </div>
+        <div class="agreement-item">
+          <input type="checkbox" id="agree2" required>
+          <label for="agree2">[필수] 맞춤 제작 특성상 제작 시작 후 취소/환불이 불가함을 확인했습니다</label>
+        </div>
+        <div class="agreement-item">
+          <input type="checkbox" id="agree3" required>
+          <label for="agree3">[필수] 제작 기간은 유품 수령 후 2-3주 소요됨을 확인했습니다</label>
+        </div>
+      </div>
+
+      <!-- 제출 버튼 -->
+      <div class="submit-section">
+        <button type="submit" class="submit-btn">맞춤 제작 신청하기</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>enDEAR</h3>
+          <p>서랍 속의 단순 보관형 유품을<br>서랍 밖으로, 보호자 곁으로</p>
+          <p style="margin-top: 20px; font-size: 14px; color: rgba(255,255,255,0.6);">
+            © 2025 enDEAR. All rights reserved.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="shop.html">전체 상품</a></li>
+            <li><a href="shop.html">플랫 파우치</a></li>
+            <li><a href="shop.html">키링 파우치</a></li>
+            <li><a href="promotion.html">프로모션</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>About</h3>
+          <ul>
+            <li><a href="about.html">브랜드 소개</a></li>
+            <li><a href="about.html">프로젝트 목표</a></li>
+            <li><a href="community.html">커뮤니티</a></li>
+            <li><a href="support.html">공지사항</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="support.html">FAQ</a></li>
+            <li><a href="support.html">주문/배송</a></li>
+            <li><a href="support.html">교환/반품</a></li>
+            <li><a href="support.html">고객센터</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>대표: enDEAR | 주소: 서울특별시</p>
+        <p>이메일: endear25zk@gmail.com | 전화: 010-8019-1393</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    let uploadedImages = [];
+    let selectedProduct = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 로그인 확인
+      const currentUser = AuthManager.getCurrentUser();
+      if (!currentUser) {
+        if (confirm('로그인이 필요한 서비스입니다. 로그인 페이지로 이동하시겠습니까?')) {
+          window.location.href = 'login.html';
+        } else {
+          window.location.href = 'index.html';
+        }
+        return;
+      }
+
+      // 사용자 정보 자동 입력
+      document.getElementById('name').value = currentUser.name || '';
+      document.getElementById('email').value = currentUser.email || '';
+
+      // 이미지 업로드
+      document.getElementById('fabricImages').addEventListener('change', handleImageUpload);
+
+      // 폼 제출
+      document.getElementById('customOrderForm').addEventListener('submit', handleSubmit);
+    });
+
+    // 제품 선택
+    function selectProduct(type) {
+      const cards = document.querySelectorAll('.option-card');
+      cards.forEach(card => card.classList.remove('selected'));
+
+      event.currentTarget.classList.add('selected');
+      selectedProduct = type;
+      document.getElementById('productType').value = type;
+    }
+
+    // 이미지 업로드
+    function handleImageUpload(e) {
+      const files = Array.from(e.target.files);
+
+      if (uploadedImages.length + files.length > 5) {
+        alert('이미지는 최대 5장까지 업로드 가능합니다.');
+        return;
+      }
+
+      files.forEach(file => {
+        if (file.size > 5 * 1024 * 1024) {
+          alert(`${file.name}은(는) 5MB를 초과합니다.`);
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          uploadedImages.push(event.target.result);
+          renderImagePreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      e.target.value = '';
+    }
+
+    // 이미지 미리보기 렌더링
+    function renderImagePreviews() {
+      const grid = document.getElementById('imagePreviewGrid');
+      grid.innerHTML = uploadedImages.map((img, index) => `
+        <div class="preview-item">
+          <img src="${img}" alt="유품 사진 ${index + 1}">
+          <button type="button" class="preview-remove" onclick="removeImage(${index})">×</button>
+        </div>
+      `).join('');
+    }
+
+    // 이미지 삭제
+    function removeImage(index) {
+      uploadedImages.splice(index, 1);
+      renderImagePreviews();
+    }
+
+    // 주소 검색 (Daum Postcode API)
+    function execDaumPostcode() {
+      new daum.Postcode({
+        oncomplete: function(data) {
+          document.getElementById('postcode').value = data.zonecode;
+          document.getElementById('address').value = data.address;
+          document.getElementById('addressDetail').focus();
+        }
+      }).open();
+    }
+
+    // 폼 제출
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      // 제품 선택 확인
+      if (!selectedProduct) {
+        alert('제품을 선택해주세요.');
+        return;
+      }
+
+      // 동의 확인
+      if (!document.getElementById('agree1').checked ||
+          !document.getElementById('agree2').checked ||
+          !document.getElementById('agree3').checked) {
+        alert('필수 동의 항목을 모두 확인해주세요.');
+        return;
+      }
+
+      const currentUser = AuthManager.getCurrentUser();
+
+      const customOrder = {
+        id: 'custom_' + Date.now(),
+        userId: currentUser.id,
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        postcode: document.getElementById('postcode').value,
+        address: document.getElementById('address').value,
+        addressDetail: document.getElementById('addressDetail').value,
+        petName: document.getElementById('petName').value,
+        petType: document.getElementById('petType').value,
+        petStory: document.getElementById('petStory').value,
+        productType: selectedProduct,
+        fabricImages: uploadedImages,
+        specialRequest: document.getElementById('specialRequest').value,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+
+      // 저장
+      const customOrders = StorageManager.get(StorageManager.KEYS.CUSTOM_ORDERS) || [];
+      customOrders.push(customOrder);
+      StorageManager.set(StorageManager.KEYS.CUSTOM_ORDERS, customOrders);
+
+      alert('맞춤 제작 신청이 완료되었습니다!\n\n담당자가 1-2일 내로 연락드릴 예정입니다.\n유품 발송 주소는 이메일로 안내드립니다.');
+      window.location.href = 'mypage.html';
+    }
+  </script>
+</body>
+</html>

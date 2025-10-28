@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community - enDEAR</title>
+  <meta name="description" content="enDEAR 커뮤니티에서 반려동물과의 추억을 공유하세요.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .community-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid #E0E0E0;
+      margin-bottom: 40px;
+      overflow-x: auto;
+    }
+
+    .community-tab-btn {
+      padding: 15px 30px;
+      background-color: transparent;
+      color: #666;
+      font-weight: 500;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .community-tab-btn.active {
+      color: var(--primary-green);
+      border-bottom-color: var(--primary-green);
+    }
+
+    .community-tab-btn:hover {
+      color: var(--primary-green);
+    }
+
+    .post-list {
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .post-item {
+      border-bottom: 1px solid #f0f0f0;
+      padding: 20px 30px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .post-item:last-child {
+      border-bottom: none;
+    }
+
+    .post-item:hover {
+      background-color: #f9f9f9;
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .post-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .post-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--gradient-primary);
+      color: #fff;
+      font-size: 11px;
+      border-radius: 12px;
+      margin-left: 10px;
+      box-shadow: 0 2px 8px rgba(52, 212, 140, 0.3);
+    }
+
+    .post-badge.notice {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+    }
+
+    .post-meta {
+      font-size: 13px;
+      color: #999;
+    }
+
+    .post-content-preview {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .post-stats {
+      display: flex;
+      gap: 15px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .post-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .write-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      color: #fff;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 25px rgba(52, 212, 140, 0.4);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 100;
+    }
+
+    .write-btn:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 12px 35px rgba(52, 212, 140, 0.5);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 40px;
+    }
+
+    .pagination button {
+      padding: 8px 15px;
+      border: 1px solid #E0E0E0;
+      background-color: #fff;
+      color: #666;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .pagination button.active,
+    .pagination button:hover {
+      background: var(--gradient-primary);
+      color: #fff;
+      border-color: var(--primary-green);
+      box-shadow: 0 5px 15px rgba(52, 212, 140, 0.3);
+    }
+
+    .search-box {
+      margin-bottom: 30px;
+      display: flex;
+      gap: 10px;
+      max-width: 600px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 12px 20px;
+      border: 2px solid #E0E0E0;
+      border-radius: 25px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary-green);
+      box-shadow: 0 0 0 4px rgba(52, 212, 140, 0.1);
+    }
+
+    .search-box button {
+      padding: 12px 30px;
+      background: var(--gradient-primary);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 5px 15px rgba(52, 212, 140, 0.3);
+    }
+
+    .search-box button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(52, 212, 140, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .post-item {
+        padding: 15px 20px;
+      }
+
+      .post-header {
+        flex-direction: column;
+      }
+
+      .write-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Banner -->
+  <div class="top-banner">
+    모든 기쁨 서랍을 최초 5000명
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/logo.png" alt="enDEAR" style="height: 40px; width: auto;">
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li><a href="about.html">Brand</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="community.html" class="active">Community</a></li>
+          <li><a href="promotion.html">Promotion</a></li>
+        </ul>
+
+        <div class="nav-icons">
+          <button class="search-btn" aria-label="검색">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          <button class="user-btn" aria-label="마이페이지">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+          <button class="cart-btn" aria-label="장바구니">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Title -->
+  <section style="background: linear-gradient(135deg, #4ECDC4 0%, #34d48c 60%, #44A08D 100%); padding: 80px 0; text-align: center;">
+    <div class="container">
+      <span style="display: inline-block; padding: 8px 24px; background: rgba(255, 255, 255, 0.2); color: rgba(255,255,255,0.95); font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; border-radius: 30px; margin-bottom: 20px; backdrop-filter: blur(10px);">PET LOSS CARE</span>
+      <h1 style="font-size: 48px; margin-bottom: 20px; color: #fff; font-weight: 800;">COMMUNITY</h1>
+      <p style="color: rgba(255,255,255,0.95); font-size: 18px; margin-bottom: 10px;">같은 아픔을 겪은 사람들과 서로 위로하고 공감하는 펫로스 케어 커뮤니티</p>
+      <p style="color: rgba(255,255,255,0.9); font-size: 15px;">반려동물과의 추억을 나누고, 건강한 애도 과정을 함께합니다</p>
+    </div>
+  </section>
+
+  <!-- Community Section -->
+  <section style="padding: 60px 0; background-color: #fff;">
+    <div class="container">
+      <!-- Community Tabs -->
+      <div class="community-tabs">
+        <button class="community-tab-btn active" data-tab="all">전체</button>
+        <button class="community-tab-btn" data-tab="notice">공지사항</button>
+        <button class="community-tab-btn" data-tab="review">후기</button>
+        <button class="community-tab-btn" data-tab="story">추억 이야기</button>
+        <button class="community-tab-btn" data-tab="qna">Q&A</button>
+      </div>
+
+      <!-- Search Box -->
+      <div class="search-box">
+        <input type="text" placeholder="검색어를 입력하세요">
+        <button>검색</button>
+      </div>
+
+      <!-- Post List -->
+      <div class="post-list"></div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <button>◀</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <button>▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Write Button -->
+  <button class="write-btn" aria-label="글쓰기" title="글쓰기">✏️</button>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>enDEAR</h3>
+          <p>서랍 속의 단순 보관형 유품을<br>서랍 밖으로, 보호자 곁으로</p>
+          <p style="margin-top: 20px; font-size: 14px; color: rgba(255,255,255,0.6);">
+            © 2025 enDEAR. All rights reserved.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="shop.html">전체 상품</a></li>
+            <li><a href="shop.html">플랫 파우치</a></li>
+            <li><a href="shop.html">키링 파우치</a></li>
+            <li><a href="promotion.html">프로모션</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>About</h3>
+          <ul>
+            <li><a href="about.html">브랜드 소개</a></li>
+            <li><a href="about.html">프로젝트 목표</a></li>
+            <li><a href="community.html">커뮤니티</a></li>
+            <li><a href="support.html">공지사항</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="support.html">FAQ</a></li>
+            <li><a href="support.html">주문/배송</a></li>
+            <li><a href="support.html">교환/반품</a></li>
+            <li><a href="support.html">고객센터</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>대표: enDEAR | 주소: 서울특별시</p>
+        <p>이메일: endear25zk@gmail.com | 전화: 010-8019-1393</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/post-manager.js"></script>
+  <script src="js/cart-manager.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    let currentCategory = 'all';
+    let currentPage = 1;
+    const postsPerPage = 10;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      loadPosts();
+
+      // Tab filtering
+      const tabBtns = document.querySelectorAll('.community-tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          currentCategory = this.dataset.tab;
+          currentPage = 1;
+
+          // Update active tab
+          tabBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+
+          loadPosts();
+        });
+      });
+
+      // Write button click
+      const writeBtn = document.querySelector('.write-btn');
+      if (writeBtn) {
+        writeBtn.addEventListener('click', function() {
+          const currentUser = AuthManager.getCurrentUser();
+          if (!currentUser) {
+            if (confirm('로그인이 필요합니다. 로그인 페이지로 이동하시겠습니까?')) {
+              window.location.href = 'login.html';
+            }
+          } else {
+            window.location.href = 'post-write.html';
+          }
+        });
+      }
+
+      // Search functionality
+      const searchBtn = document.querySelector('.search-box button');
+      const searchInput = document.querySelector('.search-box input');
+
+      if (searchBtn && searchInput) {
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            performSearch();
+          }
+        });
+      }
+    });
+
+    function loadPosts() {
+      const result = PostManager.getPosts(currentCategory, currentPage, postsPerPage);
+      const postListContainer = document.querySelector('.post-list');
+
+      if (!result.posts || result.posts.length === 0) {
+        postListContainer.innerHTML = `
+          <div style="padding: 60px 20px; text-align: center; color: #999;">
+            <p style="font-size: 16px; margin-bottom: 10px;">게시글이 없습니다.</p>
+            <p style="font-size: 14px;">첫 번째 게시글을 작성해보세요!</p>
+          </div>
+        `;
+        updatePagination(0);
+        return;
+      }
+
+      const categoryNames = {
+        'notice': '공지',
+        'review': '후기',
+        'story': '추억',
+        'qna': 'Q&A'
+      };
+
+      postListContainer.innerHTML = result.posts.map(post => {
+        const badgeClass = post.category === 'notice' ? 'notice' : '';
+        const commentCount = PostManager.getComments(post.id).length;
+        const likeCount = post.likes ? post.likes.length : 0;
+
+        const postDate = new Date(post.createdAt);
+        const formattedDate = `${postDate.getFullYear()}.${String(postDate.getMonth() + 1).padStart(2, '0')}.${String(postDate.getDate()).padStart(2, '0')}`;
+
+        // 내용 미리보기 (100자)
+        const contentPreview = post.content.length > 100
+          ? post.content.substring(0, 100) + '...'
+          : post.content;
+
+        return `
+          <div class="post-item" onclick="window.location.href='post-detail.html?id=${post.id}'" style="cursor: pointer;">
+            <div class="post-header">
+              <div>
+                <h3 class="post-title">
+                  <span class="post-badge ${badgeClass}">${categoryNames[post.category]}</span>
+                  ${post.title}
+                </h3>
+                <p class="post-meta">${post.userName} · ${formattedDate}</p>
+              </div>
+            </div>
+            <p class="post-content-preview">${contentPreview}</p>
+            <div class="post-stats">
+              <span class="post-stat-item">👁️ ${post.views || 0}</span>
+              <span class="post-stat-item">💬 ${commentCount}</span>
+              <span class="post-stat-item">❤️ ${likeCount}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updatePagination(result.totalPages);
+    }
+
+    function updatePagination(totalPages) {
+      const paginationContainer = document.querySelector('.pagination');
+
+      if (totalPages === 0) {
+        paginationContainer.innerHTML = '';
+        return;
+      }
+
+      let paginationHTML = '';
+
+      // 이전 버튼
+      if (currentPage > 1) {
+        paginationHTML += `<button onclick="changePage(${currentPage - 1})">◀</button>`;
+      }
+
+      // 페이지 번호
+      const maxButtons = 5;
+      let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+      let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+      if (endPage - startPage < maxButtons - 1) {
+        startPage = Math.max(1, endPage - maxButtons + 1);
+      }
+
+      for (let i = startPage; i <= endPage; i++) {
+        const activeClass = i === currentPage ? 'active' : '';
+        paginationHTML += `<button class="${activeClass}" onclick="changePage(${i})">${i}</button>`;
+      }
+
+      // 다음 버튼
+      if (currentPage < totalPages) {
+        paginationHTML += `<button onclick="changePage(${currentPage + 1})">▶</button>`;
+      }
+
+      paginationContainer.innerHTML = paginationHTML;
+    }
+
+    function changePage(page) {
+      currentPage = page;
+      loadPosts();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function performSearch() {
+      const searchInput = document.querySelector('.search-box input');
+      const keyword = searchInput.value.trim();
+
+      if (!keyword) {
+        alert('검색어를 입력해주세요.');
+        return;
+      }
+
+      const results = PostManager.searchPosts(keyword, currentCategory);
+      const postListContainer = document.querySelector('.post-list');
+
+      if (results.length === 0) {
+        postListContainer.innerHTML = `
+          <div style="padding: 60px 20px; text-align: center; color: #999;">
+            <p style="font-size: 16px; margin-bottom: 10px;">"${keyword}" 검색 결과가 없습니다.</p>
+            <p style="font-size: 14px;">다른 검색어로 시도해보세요.</p>
+          </div>
+        `;
+        document.querySelector('.pagination').innerHTML = '';
+        return;
+      }
+
+      const categoryNames = {
+        'notice': '공지',
+        'review': '후기',
+        'story': '추억',
+        'qna': 'Q&A'
+      };
+
+      postListContainer.innerHTML = results.map(post => {
+        const badgeClass = post.category === 'notice' ? 'notice' : '';
+        const commentCount = PostManager.getComments(post.id).length;
+        const likeCount = post.likes ? post.likes.length : 0;
+
+        const postDate = new Date(post.createdAt);
+        const formattedDate = `${postDate.getFullYear()}.${String(postDate.getMonth() + 1).padStart(2, '0')}.${String(postDate.getDate()).padStart(2, '0')}`;
+
+        const contentPreview = post.content.length > 100
+          ? post.content.substring(0, 100) + '...'
+          : post.content;
+
+        return `
+          <div class="post-item" onclick="window.location.href='post-detail.html?id=${post.id}'" style="cursor: pointer;">
+            <div class="post-header">
+              <div>
+                <h3 class="post-title">
+                  <span class="post-badge ${badgeClass}">${categoryNames[post.category]}</span>
+                  ${post.title}
+                </h3>
+                <p class="post-meta">${post.userName} · ${formattedDate}</p>
+              </div>
+            </div>
+            <p class="post-content-preview">${contentPreview}</p>
+            <div class="post-stats">
+              <span class="post-stat-item">👁️ ${post.views || 0}</span>
+              <span class="post-stat-item">💬 ${commentCount}</span>
+              <span class="post-stat-item">❤️ ${likeCount}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelector('.pagination').innerHTML = '';
+    }
+  </script>
+</body>
+</html>

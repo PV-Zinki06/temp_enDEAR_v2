@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - enDEAR</title>
+  <meta name="description" content="enDEAR의 모든 제품을 만나보세요. 반려동물과의 추억을 담은 특별한 제품들입니다.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Top Banner -->
+  <div class="top-banner">
+    모든 기쁨 서랍을 최초 5000명
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/logo.png" alt="enDEAR" style="height: 40px; width: auto;">
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li><a href="about.html">Brand</a></li>
+          <li><a href="shop.html" class="active">Shop</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="promotion.html">Promotion</a></li>
+        </ul>
+
+        <div class="nav-icons">
+          <button class="search-btn" aria-label="검색">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          <button class="user-btn" aria-label="마이페이지">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+          <button class="cart-btn" aria-label="장바구니">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Shop Header -->
+  <section class="product-section" style="padding-top: 60px;">
+    <div class="container">
+      <div class="section-header">
+        <h2>SHOP</h2>
+        <p>반려동물과의 추억을 담은 특별한 제품</p>
+      </div>
+
+      <div class="product-controls">
+        <div class="product-filters">
+          <button class="filter-btn active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="best">BEST</button>
+          <button class="filter-btn" data-filter="new">NEW</button>
+          <button class="filter-btn" data-filter="flat-pouch">FLAT POUCH</button>
+          <button class="filter-btn" data-filter="keyring-pouch">KEY RING POUCH</button>
+          <button class="filter-btn" data-filter="bag">BAG</button>
+        </div>
+        <div class="product-sort">
+          <label for="sortSelect">정렬</label>
+          <select id="sortSelect" class="form-select">
+            <option value="default">추천 순</option>
+            <option value="price-asc">가격 낮은 순</option>
+            <option value="price-desc">가격 높은 순</option>
+            <option value="name-asc">상품명 오름차순</option>
+            <option value="name-desc">상품명 내림차순</option>
+          </select>
+        </div>
+        <div class="product-search">
+          <form id="productSearchForm">
+            <input type="search" id="productSearchInput" placeholder="상품명을 입력하세요" aria-label="상품 검색">
+            <button type="submit" class="btn btn-outline">검색</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-state-icon">🛍️</div>
+        <p>선택하신 조건에 맞는 상품이 없습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Info Banner -->
+  <section style="background: var(--gradient-primary); padding: 40px 0; margin-top: 80px;">
+    <div class="container" style="text-align: center;">
+      <h3 style="font-size: 24px; margin-bottom: 15px; color: #fff;">맞춤 제작 서비스</h3>
+      <p style="font-size: 16px; color: rgba(255,255,255,0.95); margin-bottom: 20px;">
+        반려동물의 옷감으로 세상에 하나뿐인 파우치를 만들어보세요
+      </p>
+      <a href="custom-order.html" class="btn btn-primary" style="background-color: #fff !important; background-image: none !important; color: var(--primary-green); box-shadow: 0 5px 15px rgba(255,255,255,0.3);">맞춤 제작 문의하기</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>enDEAR</h3>
+          <p>반려동물 유품 업사이클링과<br>펫로스 케어 커뮤니티 플랫폼</p>
+          <p style="margin-top: 20px; font-size: 14px; color: rgba(255,255,255,0.6);">
+            © 2025 enDEAR. All rights reserved.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="shop.html">전체 상품</a></li>
+            <li><a href="shop.html">플랫 파우치</a></li>
+            <li><a href="shop.html">키링 파우치</a></li>
+            <li><a href="promotion.html">프로모션</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>About</h3>
+          <ul>
+            <li><a href="about.html">브랜드 소개</a></li>
+            <li><a href="about.html">프로젝트 목표</a></li>
+            <li><a href="community.html">커뮤니티</a></li>
+            <li><a href="support.html">공지사항</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="support.html">FAQ</a></li>
+            <li><a href="support.html">주문/배송</a></li>
+            <li><a href="support.html">교환/반품</a></li>
+            <li><a href="support.html">고객센터</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>대표: enDEAR | 주소: 서울특별시</p>
+        <p>이메일: endear25zk@gmail.com | 전화: 010-8019-1393</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/product-manager.js"></script>
+  <script src="js/cart-manager.js"></script>
+  <script src="js/wishlist-manager.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof ProductManager === 'undefined') return;
+
+      const productGrid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const sortSelect = document.getElementById('sortSelect');
+      const productSearchForm = document.getElementById('productSearchForm');
+      const productSearchInput = document.getElementById('productSearchInput');
+
+      const urlParams = new URLSearchParams(window.location.search);
+      let currentFilter = urlParams.get('category') || 'all';
+      let currentSort = urlParams.get('sort') || 'default';
+      let currentKeyword = urlParams.get('q') || '';
+
+      if (productSearchInput && currentKeyword) {
+        productSearchInput.value = currentKeyword;
+      }
+
+      filterButtons.forEach(button => {
+        if (button.dataset.filter === currentFilter) {
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+        }
+      });
+
+      sortSelect.value = currentSort;
+
+      window.enDEAR.attachProductCardEvents(productGrid);
+
+      const updateQueryString = () => {
+        const params = new URLSearchParams();
+        if (currentFilter && currentFilter !== 'all') params.set('category', currentFilter);
+        if (currentSort && currentSort !== 'default') params.set('sort', currentSort);
+        if (currentKeyword) params.set('q', currentKeyword);
+        const newUrl = params.toString() ? `?${params.toString()}` : location.pathname;
+        window.history.replaceState(null, '', newUrl);
+      };
+
+      function getFilteredProducts() {
+        let products = ProductManager.getAllProducts();
+
+        switch (currentFilter) {
+          case 'best':
+            products = products.filter(product => product.badge && product.badge.toLowerCase().includes('best'));
+            break;
+          case 'new':
+            products = products.filter(product => product.category === 'new' || (product.badge && product.badge.toLowerCase().includes('new')));
+            break;
+          case 'flat-pouch':
+            products = products.filter(product => product.category === 'flat-pouch');
+            break;
+          case 'keyring-pouch':
+            products = products.filter(product => product.category === 'keyring-pouch');
+            break;
+          case 'bag':
+            products = products.filter(product => product.category === 'bag');
+            break;
+          default:
+            break;
+        }
+
+        if (currentKeyword) {
+          const keyword = currentKeyword.toLowerCase();
+          products = products.filter(product => {
+            const nameMatch = product.name?.toLowerCase().includes(keyword);
+            const descriptionMatch = product.description?.toLowerCase().includes(keyword);
+            return nameMatch || descriptionMatch;
+          });
+        }
+
+        return ProductManager.sortProducts(products, currentSort);
+      }
+
+      function renderProducts() {
+        const products = getFilteredProducts();
+
+        if (!products.length) {
+          productGrid.innerHTML = '';
+          emptyState.style.display = 'block';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+        productGrid.innerHTML = products.map(product => window.enDEAR.createProductCard(product, { showAction: true })).join('');
+        window.enDEAR.applyImageFallback(productGrid);
+      }
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+          currentFilter = button.dataset.filter;
+          updateQueryString();
+          renderProducts();
+        });
+      });
+
+      sortSelect.addEventListener('change', (event) => {
+        currentSort = event.target.value;
+        updateQueryString();
+        renderProducts();
+      });
+
+      if (productSearchForm) {
+        productSearchForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          currentKeyword = productSearchInput.value.trim();
+          updateQueryString();
+          renderProducts();
+        });
+      }
+
+      renderProducts();
+    });
+  </script>
+</body>
+</html>

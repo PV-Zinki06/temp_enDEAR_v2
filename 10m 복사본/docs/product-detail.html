@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제품 상세 - enDEAR</title>
+  <meta name="description" content="enDEAR의 맞춤 제작 파우치 상세 페이지입니다.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Top Banner -->
+  <div class="top-banner">
+    모든 기쁨 서랍을 최초 5000명
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/logo.png" alt="enDEAR" style="height: 40px; width: auto;">
+          </a>
+        </div>
+
+        <ul class="nav-menu">
+          <li><a href="about.html">Brand</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="promotion.html">Promotion</a></li>
+        </ul>
+
+        <div class="nav-icons">
+          <button class="search-btn" aria-label="검색">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          <button class="user-btn" aria-label="마이페이지">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+          <button class="cart-btn" aria-label="장바구니">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <section class="breadcrumb">
+    <div class="container">
+      <p class="breadcrumb-text">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="shop.html">Shop</a>
+        <span>/</span>
+        <span id="breadcrumbProductName">제품 상세</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Product Detail -->
+  <section class="product-detail">
+    <div class="container">
+      <div id="productDetailContainer" class="product-detail-container">
+        <div class="product-gallery">
+          <div class="main-image" id="mainImageWrapper">
+            <img id="mainProductImage" alt="제품 대표 이미지" src="">
+            <button id="detailWishlistButton" class="wishlist-btn product-wishlist-btn" aria-label="찜하기" data-action="toggle-wishlist">
+              <svg viewBox="0 0 24 24">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="thumbnailGallery" class="thumbnail-gallery"></div>
+        </div>
+
+        <div class="product-details">
+          <span id="productBadge" class="product-detail-badge" style="display: none;"></span>
+          <h1 id="productName">enDEAR PRODUCT</h1>
+          <p id="productSummary" class="product-summary"></p>
+          <div id="productPriceDetail" class="product-price-detail"></div>
+          <p id="productDescription" class="product-description"></p>
+
+          <div class="product-options">
+            <div class="option-group">
+              <label class="option-label" for="optionService">01. 맞춤 제작 옵션</label>
+              <select class="option-select" id="optionService">
+                <option value="">선택하세요</option>
+                <option value="basic">기본 제작 (7일 내 발송)</option>
+                <option value="premium">프리미엄 제작 (3일 내 발송)</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label class="option-label" for="optionColor">02. 내부 컬러 선택</label>
+              <select class="option-select" id="optionColor">
+                <option value="">선택하세요</option>
+                <option value="warm">웜톤 베이지</option>
+                <option value="cool">쿨톤 블루</option>
+                <option value="neutral">뉴트럴 그레이</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="quantity-selector">
+            <label class="option-label" for="quantityInput">수량</label>
+            <button class="quantity-btn" data-action="decrease">-</button>
+            <input type="number" id="quantityInput" class="quantity-input" value="1" min="1" max="99">
+            <button class="quantity-btn" data-action="increase">+</button>
+          </div>
+
+          <div class="product-detail-action-buttons">
+            <button id="addToCartButton" class="add-to-cart">장바구니 담기</button>
+            <button id="buyNowButton" class="btn btn-outline product-buy-now">바로 구매하기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="tab1">상품 상세 정보</button>
+          <button class="tab-btn" data-tab="tab2">배송/교환/반품 안내</button>
+          <button class="tab-btn" data-tab="tab3">리뷰 <span id="reviewCount" class="tab-count">(0)</span></button>
+          <button class="tab-btn" data-tab="tab4">문의 <span class="tab-count">(0)</span></button>
+        </div>
+
+        <div id="tab1" class="tab-content active">
+          <div class="product-highlight-box">
+            <h3>제품 특징</h3>
+            <ul id="productHighlights" class="product-highlight-list"></ul>
+          </div>
+
+          <div class="product-spec-box">
+            <h3>제품 사양</h3>
+            <table id="productSpecTable" class="product-spec-table"></table>
+          </div>
+
+          <div class="product-care-box">
+            <h3>보관 및 세탁 가이드</h3>
+            <p id="careGuideText"></p>
+          </div>
+        </div>
+
+        <div id="tab2" class="tab-content">
+          <div class="delivery-guide">
+            <h3>배송 안내</h3>
+            <ul>
+              <li>제작 기간: 주문 후 7~10일 소요</li>
+              <li>배송비: 50,000원 이상 무료 배송</li>
+              <li>배송 방법: 택배 (CJ대한통운)</li>
+            </ul>
+
+            <h3>교환/반품 안내</h3>
+            <ul>
+              <li>맞춤 제작 상품 특성상 단순 변심에 의한 교환/반품이 불가합니다.</li>
+              <li>제품 하자 발생 시 수령 후 7일 이내 교환/환불이 가능합니다.</li>
+              <li>문의: contact@endear.com / 010-8019-1393</li>
+            </ul>
+
+            <h3>주의 사항</h3>
+            <ul>
+              <li>반려동물의 옷감 상태에 따라 제작이 제한될 수 있습니다.</li>
+              <li>세탁 및 보관 가이드를 반드시 확인해주세요.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="tab3" class="tab-content">
+          <div id="reviewSummary" class="review-summary"></div>
+          <div id="reviewFormSection">
+            <div id="reviewLoginMessage" class="info-box" style="display: none;">
+              <p>리뷰를 작성하려면 <a href="#" data-login-redirect>로그인</a>해주세요.</p>
+            </div>
+            <form id="reviewForm" class="review-form" style="display: none;">
+              <div class="form-row">
+                <label for="reviewRating">별점</label>
+                <select id="reviewRating" required>
+                  <option value="">선택하세요</option>
+                  <option value="5">★★★★★ - 매우 만족</option>
+                  <option value="4">★★★★☆ - 만족</option>
+                  <option value="3">★★★☆☆ - 보통</option>
+                  <option value="2">★★☆☆☆ - 아쉬움</option>
+                  <option value="1">★☆☆☆☆ - 불만족</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="reviewContent">리뷰 내용</label>
+                <textarea id="reviewContent" rows="4" placeholder="제품을 사용한 소감을 남겨주세요." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">리뷰 등록</button>
+            </form>
+          </div>
+          <div id="reviewList" class="review-list"></div>
+        </div>
+
+        <div id="tab4" class="tab-content">
+          <div id="inquirySection">
+            <div id="inquiryLoginMessage" class="info-box" style="display: none;">
+              <p>상품 문의를 남기려면 <a href="#" data-login-redirect>로그인</a>해주세요.</p>
+            </div>
+            <form id="inquiryForm" class="inquiry-form" style="display: none;">
+              <label for="inquiryQuestion">문의 내용</label>
+              <textarea id="inquiryQuestion" rows="3" placeholder="상품과 관련한 질문을 남겨주세요." required></textarea>
+              <button type="submit" class="btn btn-outline" style="margin-top: 10px;">문의 등록</button>
+            </form>
+          </div>
+          <div id="inquiryList" class="inquiry-list"></div>
+          <div class="qna-guide">
+            <h3>커뮤니티에서 더 많은 이야기를 만나보세요</h3>
+            <p>다른 보호자들의 이야기를 듣고 공감하거나, 제작 과정을 확인하고 싶다면 커뮤니티 Q&amp;A 게시판을 방문해주세요.</p>
+            <a href="community.html" class="btn btn-primary" style="margin-top: 20px;">커뮤니티로 이동</a>
+          </div>
+        </div>
+      </div>
+
+      <section id="relatedProductsSection" class="related-products" style="display: none;">
+        <div class="section-header">
+          <h2>함께 보면 좋은 상품</h2>
+          <p>비슷한 컬러와 감성의 파우치를 추천드려요.</p>
+        </div>
+        <div id="relatedProductsGrid" class="product-grid"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>enDEAR</h3>
+          <p>반려동물 유품 업사이클링과<br>펫로스 케어 커뮤니티 플랫폼</p>
+          <p style="margin-top: 20px; font-size: 14px; color: rgba(255,255,255,0.6);">
+            © 2025 enDEAR. All rights reserved.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="shop.html">전체 상품</a></li>
+            <li><a href="shop.html">플랫 파우치</a></li>
+            <li><a href="shop.html">키링 파우치</a></li>
+            <li><a href="promotion.html">프로모션</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>About</h3>
+          <ul>
+            <li><a href="about.html">브랜드 소개</a></li>
+            <li><a href="about.html">프로젝트 목표</a></li>
+            <li><a href="community.html">커뮤니티</a></li>
+            <li><a href="support.html">공지사항</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="support.html">FAQ</a></li>
+            <li><a href="support.html">주문/배송</a></li>
+            <li><a href="support.html">교환/반품</a></li>
+            <li><a href="support.html">고객센터</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>대표: enDEAR | 주소: 서울특별시</p>
+        <p>이메일: endear25zk@gmail.com | 전화: 010-8019-1393</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/product-manager.js"></script>
+  <script src="js/cart-manager.js"></script>
+  <script src="js/wishlist-manager.js"></script>
+  <script src="js/review-manager.js"></script>
+  <script src="js/product-inquiry-manager.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof ProductManager === 'undefined') return;
+
+      const params = new URLSearchParams(window.location.search);
+      const productIdParam = params.get('id');
+      const allProducts = ProductManager.getAllProducts();
+      const product = ProductManager.getProductById(productIdParam) || allProducts[0];
+
+      const productDetailContainer = document.getElementById('productDetailContainer');
+
+      if (!product) {
+        productDetailContainer.innerHTML = `
+          <div class="empty-state" style="width: 100%;">
+            <div class="empty-state-icon">🙇‍♀️</div>
+            <p>상품 정보를 불러오지 못했습니다.</p>
+            <a href="shop.html" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">상품 목록으로 돌아가기</a>
+          </div>
+        `;
+        return;
+      }
+
+      const mainImageWrapper = document.getElementById('mainImageWrapper');
+      const mainProductImage = document.getElementById('mainProductImage');
+      const thumbnailGallery = document.getElementById('thumbnailGallery');
+      const breadcrumbProductName = document.getElementById('breadcrumbProductName');
+      const productBadge = document.getElementById('productBadge');
+      const productName = document.getElementById('productName');
+      const productSummary = document.getElementById('productSummary');
+      const productPriceDetail = document.getElementById('productPriceDetail');
+      const productDescription = document.getElementById('productDescription');
+      const highlightsList = document.getElementById('productHighlights');
+      const specTable = document.getElementById('productSpecTable');
+      const careGuideText = document.getElementById('careGuideText');
+      const reviewCount = document.getElementById('reviewCount');
+      const reviewSummary = document.getElementById('reviewSummary');
+      const reviewList = document.getElementById('reviewList');
+      const reviewForm = document.getElementById('reviewForm');
+      const reviewRating = document.getElementById('reviewRating');
+      const reviewContent = document.getElementById('reviewContent');
+      const reviewLoginMessage = document.getElementById('reviewLoginMessage');
+      const relatedSection = document.getElementById('relatedProductsSection');
+      const relatedGrid = document.getElementById('relatedProductsGrid');
+      const wishlistButton = document.getElementById('detailWishlistButton');
+      const addToCartButton = document.getElementById('addToCartButton');
+      const buyNowButton = document.getElementById('buyNowButton');
+      const quantityInput = document.getElementById('quantityInput');
+      const inquiryList = document.getElementById('inquiryList');
+      const inquiryForm = document.getElementById('inquiryForm');
+      const inquiryQuestion = document.getElementById('inquiryQuestion');
+      const inquiryLoginMessage = document.getElementById('inquiryLoginMessage');
+      const loginLinks = document.querySelectorAll('[data-login-redirect]');
+
+      // 페이지 메타 정보
+      document.title = `${product.name} - enDEAR`;
+      breadcrumbProductName.textContent = product.name;
+
+      const redirectPath = `product-detail.html?id=${product.id}`;
+      loginLinks.forEach(link => {
+        link.href = `login.html?redirect=${encodeURIComponent(redirectPath)}`;
+      });
+
+      // 갤러리 렌더링
+      const galleryImages = Array.isArray(product.gallery) && product.gallery.length > 0
+        ? product.gallery
+        : [product.image];
+
+      mainImageWrapper.style.backgroundColor = product.backgroundColor || '#F5F5F5';
+      mainProductImage.src = galleryImages[0];
+      mainProductImage.alt = product.name;
+      mainProductImage.setAttribute('data-fallback-image', 'true');
+
+      thumbnailGallery.innerHTML = galleryImages.map((imageSrc, index) => `
+        <div class="thumbnail ${index === 0 ? 'active' : ''}" data-index="${index}">
+          <img src="${imageSrc}" alt="${product.name} 썸네일 ${index + 1}" data-fallback-image="true">
+        </div>
+      `).join('');
+
+      window.enDEAR.applyImageFallback(productDetailContainer);
+
+      thumbnailGallery.querySelectorAll('.thumbnail').forEach((thumbnail, index) => {
+        thumbnail.addEventListener('click', () => {
+          thumbnailGallery.querySelectorAll('.thumbnail').forEach(item => item.classList.remove('active'));
+          thumbnail.classList.add('active');
+          mainProductImage.src = galleryImages[index];
+        });
+      });
+
+      // 제품 기본 정보
+      if (product.badge) {
+        productBadge.textContent = product.badge;
+        productBadge.style.display = 'inline-block';
+      } else {
+        productBadge.style.display = 'none';
+      }
+
+      productName.textContent = product.name;
+      productSummary.textContent = product.summary || '';
+      productDescription.textContent = product.description || '';
+
+      const priceFragments = [];
+      priceFragments.push(`<span class="current-price">${window.enDEAR.formatPrice(product.price)}</span>`);
+      if (product.originalPrice) {
+        priceFragments.push(`<span class="original-price">${window.enDEAR.formatPrice(product.originalPrice)}</span>`);
+      }
+      productPriceDetail.innerHTML = priceFragments.join(' ');
+
+      // 위시리스트 상태 반영
+      wishlistButton.dataset.productId = product.id;
+      if (window.enDEAR.isInWishlist(product.id)) {
+        wishlistButton.classList.add('active');
+      }
+      wishlistButton.setAttribute('aria-pressed', window.enDEAR.isInWishlist(product.id) ? 'true' : 'false');
+
+      wishlistButton.addEventListener('click', () => {
+        const result = window.enDEAR.toggleWishlist(product.id);
+        if (result.success && typeof WishlistManager !== 'undefined') {
+          wishlistButton.classList.toggle('active', WishlistManager.isInWishlist(product.id));
+          wishlistButton.setAttribute('aria-pressed', WishlistManager.isInWishlist(product.id) ? 'true' : 'false');
+        }
+      });
+
+      // 하이라이트
+      const highlights = Array.isArray(product.highlights) && product.highlights.length > 0
+        ? product.highlights
+        : ['반려동물의 유품을 업사이클링한 특별한 파우치', '일상에서 사용하기 좋은 실용적인 크기', '모든 제작 과정은 전문 장인이 수작업으로 진행'];
+
+      highlightsList.innerHTML = highlights.map(item => `<li>${item}</li>`).join('');
+
+      // 스펙 테이블
+      const specs = Array.isArray(product.specs) && product.specs.length > 0
+        ? product.specs
+        : [
+            { label: '크기', value: '약 12cm x 10cm x 3cm' },
+            { label: '소재', value: '업사이클링 패브릭 / 폴리에스터 라이닝' },
+            { label: '구성', value: '파우치 본품, 보관 파우치, 케어 카드' }
+          ];
+
+      specTable.innerHTML = specs.map(spec => `
+        <tr>
+          <th>${spec.label}</th>
+          <td>${spec.value}</td>
+        </tr>
+      `).join('');
+
+      careGuideText.textContent = product.careInstructions || '직사광선을 피해 서늘한 곳에 보관하고, 오염 시에는 부분 세탁 후 자연 건조해주세요.';
+
+      const renderReviews = () => {
+        const reviews = typeof ReviewManager !== 'undefined'
+          ? ReviewManager.getReviews(product.id)
+          : [];
+
+        reviewCount.textContent = `(${reviews.length})`;
+
+        if (reviews.length === 0) {
+          reviewSummary.innerHTML = `
+            <div class="empty-state" style="background-color: #f9f9f9;">
+              <div class="empty-state-icon">📝</div>
+              <p>아직 리뷰가 없습니다. 첫 번째 후기를 남겨주세요.</p>
+            </div>
+          `;
+          reviewList.innerHTML = '';
+        } else {
+          const average = (reviews.reduce((sum, review) => sum + (review.rating || 0), 0) / reviews.length).toFixed(1);
+          reviewSummary.innerHTML = `
+            <div class="review-average">
+              <div class="review-average-score">${average}</div>
+              <div>
+                <strong>${reviews.length}개의 리뷰</strong>
+                <p>실제 고객의 생생한 후기를 확인해보세요.</p>
+              </div>
+            </div>
+          `;
+
+          reviewList.innerHTML = reviews.map(review => {
+            const reviewDate = new Date(review.createdAt || review.date || new Date());
+            const formattedDate = `${reviewDate.getFullYear()}.${String(reviewDate.getMonth() + 1).padStart(2, '0')}.${String(reviewDate.getDate()).padStart(2, '0')}`;
+            const ratingStars = '★'.repeat(review.rating || 0) + '☆'.repeat(5 - (review.rating || 0));
+
+            return `
+              <article class="review-card">
+                <header>
+                  <div class="review-user">${review.userName || '익명'}</div>
+                  <div class="review-date">${formattedDate}</div>
+                </header>
+                <div class="review-rating" aria-label="평점 ${review.rating || 0}점">${ratingStars}</div>
+                <p class="review-content">${review.content}</p>
+                ${review.helpful ? `<div class="review-helpful">도움이 되었어요 ${review.helpful}</div>` : ''}
+              </article>
+            `;
+          }).join('');
+        }
+
+        if (typeof ReviewManager !== 'undefined') {
+          const currentUser = AuthManager.getCurrentUser();
+          const canReview = ReviewManager.canUserReview(product.id);
+
+          if (currentUser && canReview) {
+            reviewForm.style.display = 'block';
+            reviewLoginMessage.style.display = 'none';
+          } else {
+            reviewForm.style.display = 'none';
+            if (!currentUser) {
+              reviewLoginMessage.style.display = 'block';
+              reviewLoginMessage.innerHTML = '<p>리뷰를 작성하려면 <a href="#" data-login-redirect>로그인</a>해주세요.</p>';
+            } else {
+              reviewLoginMessage.style.display = 'block';
+              reviewLoginMessage.innerHTML = '<p>이미 이 상품에 대한 리뷰를 작성하셨습니다.</p>';
+            }
+            // 로그인 링크가 새로 생성되었을 수 있으므로 재지정
+            const updatedLoginLinks = document.querySelectorAll('[data-login-redirect]');
+            updatedLoginLinks.forEach(link => {
+              link.href = `login.html?redirect=${encodeURIComponent(redirectPath)}`;
+            });
+          }
+        }
+      };
+
+      const renderInquiries = () => {
+        const inquiries = typeof ProductInquiryManager !== 'undefined'
+          ? ProductInquiryManager.getInquiries(product.id)
+          : [];
+
+        if (inquiries.length === 0) {
+          inquiryList.innerHTML = `
+            <div class="empty-state" style="background-color: #f9f9f9;">
+              <div class="empty-state-icon">❓</div>
+              <p>등록된 상품 문의가 없습니다.</p>
+            </div>
+          `;
+        } else {
+          inquiryList.innerHTML = inquiries.map(item => {
+            const created = new Date(item.createdAt || new Date());
+            const formattedDate = `${created.getFullYear()}.${String(created.getMonth() + 1).padStart(2, '0')}.${String(created.getDate()).padStart(2, '0')}`;
+            return `
+              <article class="inquiry-card">
+                <header>
+                  <div class="inquiry-meta">
+                    <span class="inquiry-user">${item.userName || '익명'}</span>
+                    <span class="inquiry-date">${formattedDate}</span>
+                  </div>
+                </header>
+                <p class="inquiry-question">Q. ${item.question}</p>
+                ${item.answer ? `<p class="inquiry-answer">A. ${item.answer}</p>` : '<p class="inquiry-answer pending">답변 준비 중입니다.</p>'}
+              </article>
+            `;
+          }).join('');
+        }
+
+        const currentUser = AuthManager.getCurrentUser();
+        if (currentUser) {
+          inquiryForm.style.display = 'block';
+          inquiryLoginMessage.style.display = 'none';
+        } else {
+          inquiryForm.style.display = 'none';
+          inquiryLoginMessage.style.display = 'block';
+          const inquiryLinks = inquiryLoginMessage.querySelectorAll('[data-login-redirect]');
+          inquiryLinks.forEach(link => {
+            link.href = `login.html?redirect=${encodeURIComponent(redirectPath)}`;
+          });
+        }
+      };
+
+      renderReviews();
+      renderInquiries();
+
+      // 관련 상품
+      const relatedProducts = ProductManager.getRelatedProducts(product.id, 4);
+      if (relatedProducts.length > 0) {
+        relatedSection.style.display = 'block';
+        relatedGrid.innerHTML = relatedProducts.map(item => window.enDEAR.createProductCard(item, { showAction: true })).join('');
+        window.enDEAR.attachProductCardEvents(relatedGrid);
+      }
+
+      if (reviewForm) {
+        reviewForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (typeof ReviewManager === 'undefined') return;
+
+          const rating = Number(reviewRating.value);
+          const content = reviewContent.value;
+
+          const result = ReviewManager.addReview(product.id, { rating, content });
+          window.enDEAR.showNotification(result.message, result.success ? 'success' : 'error');
+
+          if (result.success) {
+            reviewForm.reset();
+            renderReviews();
+          }
+        });
+      }
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (typeof ProductInquiryManager === 'undefined') return;
+
+          const question = inquiryQuestion.value;
+          const result = ProductInquiryManager.addInquiry(product.id, question);
+          window.enDEAR.showNotification(result.message, result.success ? 'info' : 'error');
+
+          if (result.success) {
+            inquiryForm.reset();
+            renderInquiries();
+          }
+        });
+      }
+
+      // 수량 조절
+      document.querySelectorAll('.quantity-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const action = button.dataset.action;
+          let currentValue = parseInt(quantityInput.value, 10) || 1;
+
+          if (action === 'increase') {
+            currentValue = Math.min(currentValue + 1, 99);
+          } else if (action === 'decrease') {
+            currentValue = Math.max(currentValue - 1, 1);
+          }
+
+          quantityInput.value = currentValue;
+        });
+      });
+
+      quantityInput.addEventListener('change', () => {
+        const value = parseInt(quantityInput.value, 10);
+        if (Number.isNaN(value) || value < 1) quantityInput.value = 1;
+        if (value > 99) quantityInput.value = 99;
+      });
+
+      // 장바구니 & 바로구매
+      addToCartButton.addEventListener('click', () => {
+        const quantity = parseInt(quantityInput.value, 10) || 1;
+        window.enDEAR.addToCart(product.id, quantity);
+      });
+
+      buyNowButton.addEventListener('click', () => {
+        const quantity = parseInt(quantityInput.value, 10) || 1;
+        window.enDEAR.addToCart(product.id, quantity);
+        setTimeout(() => {
+          window.location.href = 'checkout.html';
+        }, 400);
+      });
+    });
+  </script>
+</body>
+</html>
